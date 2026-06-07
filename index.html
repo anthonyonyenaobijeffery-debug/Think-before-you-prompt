@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Think Before You Prompt</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    font-family:Consolas, monospace;
+    min-height:100vh;
+    padding:30px;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title{
+    font-size:2rem;
+    color:#00ff88;
+    margin-bottom:10px;
+    text-shadow:0 0 15px #00ff88;
+}
+
+.subtitle{
+    color:#8affc6;
+}
+
+.terminal{
+    border:1px solid #00ff88;
+    border-radius:12px;
+    padding:25px;
+    min-height:500px;
+    background:rgba(0,255,136,0.03);
+    box-shadow:0 0 25px rgba(0,255,136,0.15);
+}
+
+.cursor{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+.controls{
+    text-align:center;
+    margin-top:25px;
+}
+
+button{
+    padding:12px 25px;
+    background:#00ff88;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.progress{
+    margin-top:20px;
+    height:8px;
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:#00ff88;
+    transition:0.5s;
+}
+
+.section-title{
+    color:#ffffff;
+    margin-top:20px;
+    margin-bottom:10px;
+}
+
+@media(max-width:700px){
+    .title{
+        font-size:1.5rem;
+    }
+}
+
+
+
+#matrix{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+#clock{
+    margin-top:10px;
+    color:#00ff88;
+    opacity:.8;
+}
+
+.terminal div{
+    animation:fadeIn .5s ease;
+    white-space:pre-wrap;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.terminal{
+    border:1px solid #00ff88;
+    border-radius:12px;
+    padding:25px;
+    min-height:500px;
+    background:rgba(0,255,136,0.04);
+    backdrop-filter:blur(4px);
+    box-shadow:
+        0 0 10px rgba(0,255,136,.2),
+        0 0 30px rgba(0,255,136,.1);
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+
+<div class="container">
+
+<div class="header">
+<h1 class="title">Think Before You Prompt</h1>
+<p class="subtitle">
+<div id="clock"></div>
+AI Is Giving Children Answers, But Are They Learning to Think?
+</p>
+</div>
+
+<div class="terminal">
+<div id="content"></div>
+<span class="cursor">█</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="controls">
+<button onclick="nextSection()">Continue Reading</button>
+</div>
+
+</div>
+
+<script>
+
+const sections = [
+
+`BOOT SEQUENCE INITIATED...
+
+Loading Research Database...
+Loading Educational Analysis...
+Loading Critical Thinking Module...
+
+Research Duration: 11 Weeks
+Topic: AI & Critical Thinking
+
+ACCESS GRANTED.`,
+
+`# Introduction
+
+Artificial Intelligence is becoming a part of everyday life.
+
+Children can now ask AI to solve homework, explain concepts, write essays, and answer questions within seconds.
+
+The question is no longer whether children will use AI.
+
+The question is whether they will continue developing the ability to think critically while using it.`,
+
+`# The Benefits of AI
+
+AI can make learning faster.
+
+It can explain difficult topics.
+
+It can act as a tutor.
+
+It can increase access to information.
+
+Used properly, AI can become one of the greatest educational tools ever created.`,
+
+`# The Hidden Risk
+
+Human intelligence develops through practice.
+
+When children struggle with problems, ask questions, and search for solutions, they strengthen critical thinking skills.
+
+If AI provides every answer immediately, children may lose opportunities to practice independent reasoning.`,
+
+`# Why Critical Thinking Matters
+
+In the age of AI, information is abundant.
+
+What matters is the ability to evaluate information.
+
+Critical thinkers ask:
+
+• Is this correct?
+• Is there evidence?
+• Could there be another perspective?
+• Does this make sense?
+
+These skills remain uniquely human.`,
+
+`# Practical Solutions
+
+1. Think before asking AI.
+
+2. Attempt problems independently.
+
+3. Use AI as a tutor, not a shortcut.
+
+4. Verify AI-generated information.
+
+5. Encourage creativity and curiosity.
+
+6. Read, debate, and solve real-world problems.`,
+
+`# Final Thoughts
+
+AI should enhance human intelligence, not replace it.
+
+The future belongs not only to those who can use AI, but to those who can think critically while using it.
+
+Think Before You Prompt.
+
+END OF REPORT.`
+];
+
+let currentSection = 0;
+let typing = false;
+
+const content = document.getElementById("content");
+const progress = document.getElementById("progress");
+
+function typeText(text){
+
+    typing = true;
+
+    let i = 0;
+
+    const block = document.createElement("div");
+    content.appendChild(block);
+
+    const interval = setInterval(()=>{
+
+        block.innerHTML += text.charAt(i);
+
+        i++;
+
+        if(i >= text.length){
+            clearInterval(interval);
+            block.innerHTML += "<br><br>";
+            typing = false;
+        }
+
+    },20);
+}
+
+function nextSection(){
+
+    if(typing) return;
+
+    if(currentSection < sections.length){
+
+        typeText(sections[currentSection]);
+
+        currentSection++;
+
+        progress.style.width =
+        (currentSection/sections.length)*100 + "%";
+    }
+}
+
+
+
+setInterval(() => {
+
+    const now = new Date();
+
+    document.getElementById("clock").innerText =
+    "[" + now.toLocaleString() + "]";
+
+},1000);
+
+window.onload = ()=>{
+    nextSection();
+}
+
+
+
+</script>
+
+</body>
+  </html>
