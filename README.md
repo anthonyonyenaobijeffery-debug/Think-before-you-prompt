@@ -13,3 +13,4 @@ An interactive educational website exploring the importance of critical thinking
 ## Live Demo
 
 
+https://anthonyonyenaobijeffery-debug.github.io/Think-before-you-prompt/
